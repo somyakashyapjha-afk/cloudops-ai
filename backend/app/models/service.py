@@ -1,10 +1,15 @@
+from __future__ import annotations
 
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import DateTime, String, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
+
+if TYPE_CHECKING:
+    from app.models.incident import Incident
 
 
 class Service(Base):
@@ -29,6 +34,6 @@ class Service(Base):
         nullable=False,
     )
 
-    incidents: Mapped[list["Incident"]] = relationship(
+    incidents: Mapped[list[Incident]] = relationship(
         back_populates="service",
     )

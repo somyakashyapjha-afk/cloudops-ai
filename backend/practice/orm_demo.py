@@ -1,7 +1,5 @@
-
-from sqlalchemy import create_engine, String
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, Session
-
+from sqlalchemy import String, create_engine
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 # 1. Create the database engine
 engine = create_engine("sqlite:///practice.db", echo=True)
